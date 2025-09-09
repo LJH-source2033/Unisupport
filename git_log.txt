@@ -1,0 +1,84 @@
+commit a1b2c3d
+Author: Xiaoling Wang
+Date:   Fri Apr 18 2025
+
+    chore(init): Initialize project structure and basic code framework (v1.0)
+
+commit b2c3d4e
+Author: Chenghao Wang
+Date:   Fri Apr 25 2025
+
+    feat(psych-test): Add psychological questionnaire feature (v1.1)
+
+commit c3d4e5f
+Author: Yihang Gu
+Date:   Fri Apr 25 2025
+
+    feat(doctor-appointment): Add psychological doctor appointment feature (v1.2)
+
+commit d4e5f6g
+Author: Zhanhe Xing
+Date:   Fri Apr 25 2025
+
+    feat(ai-pet & profile): Add AI pet functionality and improve personal homepage (v1.3)
+
+commit e5f6g7h
+Author: Xiaoling Wang
+Date:   Sat Apr 26 2025
+
+    feat(login): Improve login functionality (v1.4)
+
+commit f6g7h8i
+Author: Yihang Gu
+Date:   Sun Apr 27 2025
+
+    refactor(class-relations): Refactor and optimize relationships among classes (v1.5)
+
+commit g7h8i9j
+Author: Jinghao Liu
+Date:   Tue Apr 29 2025
+
+    chore(merge): Merge all modules and optimize overall code structure (v2.0)
+
+commit h8i9j0k
+Author: Jinghao Liu
+Date:   Wed Apr 30 2025
+
+    feat(admin): Add admin class and related management features, optimize navigation bar (v2.1)
+
+commit i9j0k1l
+Author: Jinghao Liu
+Date:   Thu May 1 2025
+
+    feat(user-roles): Add multi-role user login functionality and related pages (v2.2)
+
+commit j0k1l2m
+Author: Xiaoling Wang
+Date:   Sat May 3 2025
+
+    feat(template): Optimize template homepage layout and button settings (v2.3)
+
+commit k1l2m3n
+Author: Yihang Gu
+Date:   Sat May 3 2025
+
+    feat(appointment-status): Add appointment status info and feature for doctor to accept/reject appointments with related template pages (v2.4)
+
+commit l2m3n4o
+Author: Zhanhe Xing
+Date:   Sat May 3 2025
+
+    feat(ai-pet): Update AI pet status, optimize rule matching, add chat history, and implement log decorator for response times over 0.1s (v2.5)
+
+commit m3n4o5p
+Author: Jinghao Liu
+Date:   Sun May 4 2025
+
+    bugfix(profile-edit): Fix issue where editing profile doesn't update database and display, fix psychological test page redirect bug, optimize layout, and improve admin appointment edit logic
+    feat(ai-adapter): Add AI pet adapter to support external models in the future (v2.6)
+
+commit n4o5p6q
+Author: Jinghao Liu
+Date:   Mon May 5 2025
+
+    feat(test-cases): Add positive and negative test cases, remove redundant code, and improve comments (v3.0 - Final Version)

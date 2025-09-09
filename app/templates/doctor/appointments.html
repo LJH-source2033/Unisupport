@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Pending Appointments</h2>
+    <div class="list-group">
+        {% for appt in pending %}
+        <div class="list-group-item">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h5>{{ appt.student.username }}</h5>
+                    <div>{{ appt.date }} {{ appt.time }}</div>
+                </div>
+                <div class="btn-group">
+                    <form action="{{ url_for('handle_appointment', appt_id=appt.id, action='confirm') }}" method="POST">
+                        <button type="submit" class="btn btn-success me-2">Confirm</button>
+                    </form>
+                    <form action="{{ url_for('handle_appointment', appt_id=appt.id, action='reject') }}" method="POST">
+                        <button type="submit" class="btn btn-danger">Reject</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info">No pending appointments</div>
+        {% endfor %}
+    </div>
+</div>
+<h2 class="mt-5">Confirmed Appointments</h2>
+<div class="list-group">
+    {% for appt in confirmed %}
+    <div class="list-group-item list-group-item-success">
+        <div class="d-flex justify-content-between">
+            <div>
+                <h5>{{ appt.student.username }}</h5>
+                <div>{{ appt.date }} {{ appt.time }}</div>
+            </div>
+            <div class="text-success">CONFIRMED</div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info">No confirmed appointments</div>
+    {% endfor %}
+</div>
+{% endblock %}

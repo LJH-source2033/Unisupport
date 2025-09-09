@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit User</h2>
+    <form method="POST">
+      <label class="mb-3">Username: <input type="text" name="username" value="{{ user.username }}"></label><br>
+      <label class="mb-3">Email: <input type="email" name="email" value="{{ user.email }}"></label><br>
+      <label class="mb-3">Role:
+        <select name="role">
+          <option value="student" {% if user.role == 'student' %}selected{% endif %}>Student</option>
+          <option value="doctor" {% if user.role == 'doctor' %}selected{% endif %}>Doctor</option>
+          <option value="manager" {% if user.role == 'manager' %}selected{% endif %}>Manager</option>
+        </select>
+      </label><br>
+      <input type="submit" value="Update">
+    </form>
+{% endblock %}

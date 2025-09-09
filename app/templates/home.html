@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+{% block content %}
+    <style>
+        body {
+            background-color: #ffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .content-wrapper {
+            width: 1264px;
+            margin: 0 auto;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+
+        .profile-card {
+            position: relative;
+            float: left;
+            width: 380px;
+            height: 220px;
+            background-color: #fb9d34;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-right: 20px;
+        }
+
+        .image-box {
+            float: left;
+            width: 824px;
+            height: 220px;
+            background-color: #e0e0e0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 第二行 - 底部两个框 */
+        .orders-box {
+            float: left;
+            width: 700px;
+            height: 220px;
+            background-color: #b379d4;
+            border-radius: 12px;
+            padding: 16px;
+            margin-right: 20px;
+            margin-top: 20px;
+        }
+
+        .tests-box {
+            float: left;
+            width: 504px;
+            height: 220px;
+            background-color: #4CAF50;
+            border-radius: 12px;
+            padding: 16px;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.4px solid white;
+        }
+
+        .profile-info {
+            margin-left: 36px;
+        }
+
+        .profile-name {
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .profile-detail {
+            font-size: 1.0rem;
+            margin: 2.4px 0;
+        }
+
+        .settings-icon {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+
+        .settings-icon:hover {
+            transform: rotate(90deg);
+        }
+
+        .image-box img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 8px;
+        }
+
+        .orders-title, .tests-title {
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .order-icons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .order-icon {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            background-color: white;
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 120px;
+        }
+
+        .order-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .order-icon img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            margin-bottom: 3.4px;
+        }
+
+        .order-icon span {
+            font-size: 1rem;
+            display: block;
+            text-align: center;
+        }
+
+
+        .test-record {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .test-record:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .test-name {
+            font-weight: bold;
+            text-align: left;
+            flex: 1;
+        }
+
+
+        .test-score {
+            text-align: center;
+            flex: 1;
+            background-color: white;
+            color: #4CAF50;
+        }
+
+        .test-date {
+            text-align: right;
+            font-size: 0.9rem;
+            flex: 1;
+
+        }
+
+        .test-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .chat-container {
+            width: 100%;
+            margin-top: 20px;
+            clear: both;
+        }
+
+        .chat-box {
+            width: calc(380px + 824px + 20px);
+            margin: 0 auto;
+            padding: 16px;
+            background-color: #f5f5f5;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    <div class="chat-container">
+        <div class="chat-box">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3 class="mb-0">Hello, this is your AI Pet 🐶</h3>
+                <a href="{{ url_for('chat_history') }}" class="btn btn-sm btn-outline-secondary">🐾 View History</a>
+            </div>
+            <div class="alert alert-warning mt-3 p-2">
+                <strong>Pet Status:</strong> {{ pet_status }}
+            </div>
+
+            <div class="card p-3">
+                <div id="petReply" class="mb-3" style="color: #fb9d34;">Try saying something to your pet!</div>
+                <input type="text" class="form-control mb-2" id="petInput" placeholder="Type a message...">
+                <button class="btn text-white" style="background-color: #4CAF50;" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function sendMessage() {
+            const message = document.getElementById("petInput").value;
+            fetch("/chat_pet", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({message: message})
+            })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("petReply").textContent = data.response;
+                    document.getElementById("petInput").value = "";
+                });
+        }
+    </script>
+
+    <div class="content-wrapper">
+        <div class="profile-card">
+            <img src="{{ url_for('static', filename='images/setting.png') }}"
+                 class="settings-icon"
+                 alt="Settings"
+                 onclick="window.location.href='{{ url_for('edit_information') }}'">
+
+            <div class="profile-header">
+                <img src="{{ url_for('static', filename='images/default.jpg') }}" class="profile-pic"
+                     alt="Profile Picture">
+                <div class="profile-info">
+                    {% if current_user.is_authenticated and current_user.role == 'student' %}
+                        <div class="profile-name">{{ current_user.nickname }}</div>
+                        <div class="profile-detail">Age: {{ current_user.age }}</div>
+                        <div class="profile-detail">Gender: {{ current_user.gender }}</div>
+                        <div class="profile-detail">School: {{ current_user.school }}</div>
+                        <div class="profile-detail">Major: {{ current_user.major }}</div>
+                        <div class="profile-detail">Grade: {{ current_user.grade }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="image-box">
+            <img src="{{ url_for('static', filename='images/home_banner.gif') }}"
+                 alt="Home Banner"
+                 onclick="window.location.href='{{ url_for('my_badges') }}'"
+            >
+        </div>
+
+        <div class="content-wrapper"></div>
+
+
+    <div class="tests-box" style="width: 600px; height: 400px; overflow-y: auto; float: left; margin-right: 20px; background-color: #4CAF50; color: white; border-radius: 10px; padding: 15px;">
+        <div class="tests-title">My Assessments</div>
+        {% if records %}
+            {% for record in records %}
+            <div class="test-record" style="background-color: white; color: black; border-radius: 8px; padding: 10px; margin-bottom: 10px;">
+                <div class="test-header">
+                    <div class="test-name">{{ record.test_name|capitalize }}</div>
+                    <div class="test-score"
+                         style="color: {% if record.level == 'Normal' %}blue{% elif record.level in ['Mild', 'Moderate'] %}orange{% else %}red{% endif %};">
+                        Score: {{ record.score }}/30
+                    </div>
+                    <div class="test-date">{{ record.date.strftime('%Y-%m-%d') }}</div>
+                </div>
+                <div class="test-description">{{ record.level }} symptoms - {{ record_message(record.level) }}</div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No assessment records found.</p>
+        {% endif %}
+    </div>
+
+
+    <div class="tests-box" style="width: 600px; height: 400px; overflow-y: auto; float: left; background-color: #4CAF50; color: white; border-radius: 10px; padding: 15px;">
+        <div class="tests-title">My Appointments</div>
+        {% if appointments %}
+            {% for appt in appointments %}
+            <div class="test-record" style="background-color: white; color: black; border-radius: 8px; padding: 10px; margin-bottom: 10px;">
+                <div class="test-header">
+                    <div class="test-name">Doctor: {{ appt.doctor.username }}</div>
+                    <div class="test-date">Date: {{ appt.date }}</div>
+                </div>
+                <div class="test-description">
+                    Time: {{ appt.time }}<br>
+                    Status: <span style="color:
+                        {% if appt.status == 'confirmed' %}lightgreen
+                        {% elif appt.status == 'rejected' %}lightcoral
+                        {% else %}orange{% endif %}">
+                        {{ appt.status|title }}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="test-description">No appointments booked yet.</div>
+        {% endif %}
+    </div>
+
+
+    <div style="clear: both;"></div>
+    </div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Hello, this is your AI Pet 🐶</h3>
+  <div class="card p-3">
+    <div id="petReply" class="mb-3 text-info">Try saying something to your pet!</div>
+    <input type="text" class="form-control mb-2" id="petInput" placeholder="Type a message...">
+    <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+function sendMessage() {
+  const message = document.getElementById("petInput").value;
+  fetch("/chat_pet", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ message: message })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("petReply").textContent = data.response;
+    document.getElementById("petInput").value = "";  // 清空输入框
+  });
+}
+</script>
+{% endblock %}

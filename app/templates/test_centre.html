@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">{{ test_name|capitalize }} Test</h2>
+    <p class="text-center">This is the {{ test_name }} test page. Start answering the questions below:</p>
+
+    <form id="testForm">
+        <input type="hidden" name="user_id" value="1">
+        <input type="hidden" name="test_name" value="{{ test_name }}">
+
+        {% for q in questions %}
+        <div class="mb-3">
+            <label for="q{{ loop.index }}" class="form-label">{{ loop.index }}. {{ q }}</label>
+            <select class="form-select" name="answers" id="q{{ loop.index }}">
+                <option value="1">Rarely</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+            </select>
+        </div>
+        {% endfor %}
+
+        <button type="button" class="btn btn-success" onclick="submitTest()">Submit Test</button>
+    </form>
+
+    <div id="result" class="mt-4 alert d-none"></div>
+</div>
+
+<script>
+    function submitTest() {
+        const form = document.getElementById('testForm');
+        const formData = new FormData(form);
+        const answers = formData.getAll('answers').map(a => parseInt(a));
+
+        const payload = {
+            user_id: 1,
+            test_name: formData.get('test_name'),
+            answers: answers
+        };
+
+        fetch('/submit_test', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(data => {
+            const resultDiv = document.getElementById('result');
+            resultDiv.classList.remove('d-none', 'alert-info', 'alert-warning', 'alert-danger');
+
+            if (data.level === 'Normal') {
+                resultDiv.classList.add('alert-info');
+            } else if (data.level === 'Mild' || data.level === 'Moderate') {
+                resultDiv.classList.add('alert-warning');
+            } else if (data.level === 'Severe') {
+                resultDiv.classList.add('alert-danger');
+            }
+
+            resultDiv.innerHTML = `<strong>Result:</strong> ${data.message} (Score: ${data.total_score})`;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+</script>
+{% endblock %}

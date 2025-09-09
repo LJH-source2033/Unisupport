@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-center text-primary">Chat History with Your AI Pet</h2>
+  <div class="card shadow-lg p-4" style="background-color: #f8f9fa;">
+    <div class="list-group">
+      {% for chat in history %}
+        <div class="list-group-item d-flex justify-content-between align-items-start mb-2" style="background-color: {{ 'lightblue' if chat.sender == 'user' else 'lightgreen' }};">
+          <div>
+            <strong>{{ 'You' if chat.sender == 'user' else 'Pet' }}:</strong>
+            <p class="mb-1">{{ chat.message }}</p>
+            <small class="text-muted">{{ chat.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</small>
+          </div>
+        </div>
+        <hr class="my-2">
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

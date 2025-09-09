@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #fb9d34;
+        margin: 0;
+        padding: 0;
+    }
+
+    .fullscreen-banner {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        margin-left: calc(-50vw + 50%);
+        margin-top: calc(-50vw + 58.25%);
+    }
+
+    .fullscreen-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .image-button {
+        position: absolute;
+        left: 30%;
+        bottom: 15%;
+        transform: translateX(-50%);
+        background: transparent;
+        border: 2px solid transparent;
+        padding: 24px 100px;
+        cursor: pointer;
+    }
+
+    .image-button:hover {
+        border-color: rgba(255,255,255,0.5);
+        background: rgba(255,255,255,0.1);
+    }
+
+    .tests-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding: 40px;
+        background-color: #fb9d34;
+    }
+
+    .test-card {
+        background-color: white;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .test-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    .test-button {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .test-button:hover {
+        background-color: #45a049;
+    }
+</style>
+
+<div class="fullscreen-banner">
+    <img src="{{ url_for('static', filename='images/1.jpg') }}" alt="Mental Health Test Banner">
+    <a href="{{ url_for('select_test') }}" class="image-button"></a>
+</div>
+
+
+<div class="tests-container">
+    {% set tests = ['Depression', 'Anxiety', 'Stress', 'Career Assessment', 'ADHD'] %}
+    {% for test in tests %}
+    <div class="test-card">
+        <img src="{{ url_for('static', filename='images/a' ~ (loop.index) ~ '.jpg') }}" alt="{{ test }} Test">
+        <button class="test-button" onclick="window.location.href='{{ url_for('test_centre', test_name=test.lower().replace(' ', '_')) }}'">
+            Take The Test
+        </button>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Choose a Mental Health Test</h2>
+    <div class="row">
+        {% for test in test_types %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow">
+                <img src="{{ url_for('static', filename='images/a' ~ loop.index ~ '.jpg') }}" class="card-img-top" alt="{{ test }}">
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ test.replace('_', ' ') | capitalize }}</h5>
+                    <a href="{{ url_for('test_centre', test_name=test) }}" class="btn btn-primary">Take Test</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
